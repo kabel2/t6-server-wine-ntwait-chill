@@ -9,8 +9,7 @@ via Wine.
 
 ## Installation / Usage
 
-1.  **Download** `loader.exe` and `hook.dll` from the latest GitHub
-    Release.
+1.  **Download** `loader.exe` and `hook.dll` from the **[latest GitHub Release](https://github.com/kabel2/t6-server-wine-ntwait-chill/releases/latest)**.
 
 2.  **Copy both files** into:
 
@@ -25,7 +24,7 @@ via Wine.
 3.  **Instead of starting**:
 
     ``` bash
-    wine plutonium-bootstrapper-win32.exe
+    wine bin/plutonium-bootstrapper-win32.exe
     ```
 
     Start:
