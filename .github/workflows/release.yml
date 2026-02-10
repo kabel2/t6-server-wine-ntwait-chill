@@ -1,0 +1,51 @@
+name: Build & Release (Windows binaries via MinGW)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install MinGW (i686)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-i686
+
+      - name: Build binaries
+        run: |
+          set -euxo pipefail
+          mkdir -p dist
+
+          i686-w64-mingw32-gcc -shared hook.c -Iminhook/include \
+            minhook/src/buffer.c \
+            minhook/src/hook.c \
+            minhook/src/trampoline.c \
+            minhook/src/hde/hde32.c \
+            -o dist/hook.dll
+
+          i686-w64-mingw32-gcc loader.c -o dist/loader.exe
+
+      - name: Create checksums
+        run: |
+          set -euxo pipefail
+          cd dist
+          sha256sum hook.dll loader.exe > SHA256SUMS.txt
+
+      - name: Create Release + Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/hook.dll
+            dist/loader.exe
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

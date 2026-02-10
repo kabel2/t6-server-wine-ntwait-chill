@@ -12,6 +12,8 @@ void inject_dll(HANDLE hProcess, const char *dllPath)
         MEM_COMMIT | MEM_RESERVE,
         PAGE_READWRITE);
 
+    WriteProcessMemory(hProcess, addr, dllPath, len, NULL);
+
     HMODULE hKernel = GetModuleHandleA("kernel32.dll");
 
     LPVOID loadlib = GetProcAddress(hKernel, "LoadLibraryA");
